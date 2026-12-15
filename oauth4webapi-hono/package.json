@@ -1,0 +1,29 @@
+{
+	"name": "oauth4webapi-hono",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": "24"
+	},
+	"scripts": {
+		"dev": "tsx watch src/index.ts",
+		"build": "tsc",
+		"start": "node --env-file-if-exists=.env.local dist/index.js",
+		"lint": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"test": "playwright test",
+		"ci": "npm run lint && npm run typecheck && npm test"
+	},
+	"dependencies": {
+		"@hono/node-server": "^2.1.8",
+		"hono": "^4.13.18",
+		"oauth4webapi": "^3.8.8"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.4",
+		"@playwright/test": "^1.64.1",
+		"@types/node": "^24.0.0",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2"
+	}
+}
